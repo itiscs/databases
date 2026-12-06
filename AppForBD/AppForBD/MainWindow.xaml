@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="AppForBD.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:AppForBD"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Курсовой проект по базам данных"
+    mc:Ignorable="d">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <NavigationView 
+        x:Name="NavView"
+        IsSettingsVisible="False"
+        IsBackButtonVisible="Collapsed"
+        SelectionChanged="NavView_SelectionChanged">
+
+        <NavigationView.MenuItems>
+            <NavigationViewItem Content="Клиенты" Icon="Contact" Tag="Customers" IsSelected="True"/>
+            <NavigationViewItem Content="Товары" Icon="Shop" Tag="Products"/>
+            <NavigationViewItem Content="Заказы" Icon="Document" Tag="Orders"/>
+            <NavigationViewItem Content="Сводный отчет" Icon="PreviewLink" Tag="OrdersView"/>
+
+            <!-- Разделитель и блок с задачами -->
+            <NavigationViewItemSeparator/>
+            <NavigationViewItemHeader Content="Практические задачи"/>
+
+            <NavigationViewItem Content="Задача 1" Tag="Task1">
+                <NavigationViewItem.Icon>
+                    <FontIcon FontFamily="Segoe UI Variable" Glyph="1" FontSize="18" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem Content="Задача 2" Tag="Task2">
+                <NavigationViewItem.Icon>
+                    <FontIcon FontFamily="Segoe UI Variable" Glyph="2" FontSize="18" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem Content="Задача 3" Tag="Task3">
+                <NavigationViewItem.Icon>
+                    <FontIcon FontFamily="Segoe UI Variable" Glyph="3" FontSize="18"/>
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+            
+        </NavigationView.MenuItems>
+
+        <!-- Область для отображения выбранной страницы -->
+        <Frame x:Name="ContentFrame"/>
+    </NavigationView>
+</Window>

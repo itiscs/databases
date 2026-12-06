@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="AppForBD.Views.Task1Page"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AppForBD.Views"
+    xmlns:models="using:AppForBD.Models"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    
+    <Grid RowDefinitions="Auto, Auto, *" Padding="24">
+
+        <!-- Заголовок задачи -->
+        <TextBlock 
+        Text="Задача 1. Выборка заказов по количеству товара" 
+        Style="{StaticResource TitleTextBlockStyle}" 
+        Margin="0,0,0,16"/>
+
+        <!-- Панель ввода параметра -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="12" Margin="0,0,0,16">
+            <NumberBox 
+            x:Name="CountNumberBox" 
+            Header="Минимальное количество" 
+            Value="5" 
+            Minimum="0"
+            SpinButtonPlacementMode="Inline"
+            Width="220"/>
+
+            <Button 
+            Content="SQL запрос " 
+            Click="FillButtonSql_Click" 
+            Style="{StaticResource AccentButtonStyle}"
+            VerticalAlignment="Bottom"/>
+
+            <Button 
+             Content="ORM запрос" 
+             Click="FillButtonOrm_Click" 
+             Style="{StaticResource AccentButtonStyle}"
+             VerticalAlignment="Bottom"/>
+        </StackPanel>
+
+        <!-- Таблица результатов -->
+        <ListView x:Name="ResultListView" Grid.Row="2" SelectionMode="None">
+            <ListView.Header>
+                <Grid Padding="12,8" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="110"/>
+                        <ColumnDefinition Width="110"/>
+                        <ColumnDefinition Width="120"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Товар" FontWeight="SemiBold"/>
+                    <TextBlock Grid.Column="1" Text="Дата покупки" FontWeight="SemiBold"/>
+                    <TextBlock Grid.Column="2" Text="Количество" FontWeight="SemiBold"/>
+                    <TextBlock Grid.Column="3" Text="Цена" FontWeight="SemiBold"/>
+                    <TextBlock Grid.Column="4" Text="Стоимость" FontWeight="SemiBold"/>
+                </Grid>
+            </ListView.Header>
+
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:Task1Result">
+                    <Grid Padding="12,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220"/>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="120"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{x:Bind Name}"/>
+                        <TextBlock Grid.Column="1" Text="{x:Bind Orderdate}"/>
+                        <TextBlock Grid.Column="2" Text="{x:Bind Count}"/>
+                        <TextBlock Grid.Column="3" Text="{x:Bind Price}"/>
+                        <TextBlock Grid.Column="4" Text="{x:Bind Amount}"/>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

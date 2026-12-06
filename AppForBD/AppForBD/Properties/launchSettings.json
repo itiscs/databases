@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "AppForBD (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "AppForBD (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
