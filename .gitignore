@@ -24,3 +24,6 @@
 /EtlProcess/.vs/EtlProcess.slnx
 /EtlProcess/EtlProcess/bin/Debug/net10.0
 /EtlProcess/EtlProcess/obj
+/AppForBD/.vs
+/AppForBD/AppForBD/bin/x64/Debug/net10.0-windows10.0.26100.0/win-x64
+/AppForBD/AppForBD/obj
